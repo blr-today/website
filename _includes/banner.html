@@ -1,0 +1,27 @@
+{%- if site.banner -%}
+{%- assign today = site.time | date: "%Y%m%d" | plus: 0 -%}
+{%- assign until = site.banner_until | default: "2999-12-31" | date: "%Y%m%d" | plus: 0 -%}
+{%- capture target -%}({{ page.url }}){%- endcapture -%}
+{%- if today <= until -%}
+{%- unless site.banner contains target -%}
+<style>
+  /* The nav sits absolutely at the top, so the banner takes its place and moves it down */
+  :root { --banner-h: 2.4rem; }
+  .banner { position: absolute; top: 0; left: 0; right: 0; z-index: 42; height: var(--banner-h);
+    display: flex; align-items: center; gap: .6rem; padding: 0 .6rem; font-size: 90%; line-height: 1.2;
+    background: #1d1d1d; color: #fff; box-shadow: 0 0 0 100vmax #1d1d1d; clip-path: inset(0 -100vmax); }
+  .banner[hidden] { display: none; }
+  .banner span { flex: 1; text-align: center; }
+  .banner a { color: inherit; font-weight: bold; text-decoration: underline; text-underline-offset: 3px; }
+  .banner button { border: 0; background: none; color: inherit; font-size: 1.4em; line-height: 1; padding: 0 .3rem; cursor: pointer; }
+  body:has(> .banner:not([hidden])) { padding-top: calc(3rem + var(--banner-h)); }
+  body:has(> .banner:not([hidden])) header nav { top: var(--banner-h); }
+  @media (max-width: 40rem) { :root { --banner-h: 3.6rem; } }
+</style>
+<div class="banner noprint" role="region" aria-label="Notice">
+  <span>{{ site.banner | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span>
+  <button type="button" aria-label="Dismiss" onclick="this.parentNode.hidden = true">×</button>
+</div>
+{%- endunless -%}
+{%- endif -%}
+{%- endif -%}

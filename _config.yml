@@ -5,6 +5,9 @@ baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://blr.today" # the base hostname & protocol for your site, e.g. http://example.com
 # jekyll serve rewrites url to localhost, but subscriptions need the public https feed
 feed_url: "https://blr.today"
+# Markdown shown above every page until banner_until; leave banner empty to hide it
+banner: "Like using blr.today? [Click here to give me a birthday gift.](/event/in.captnemo.birthday.2026/)"
+banner_until: 2026-12-29
 plugins:
   - jekyll_sqlite
   - jekyll-datapage-generator
