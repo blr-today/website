@@ -80,6 +80,11 @@ def get_location_as_text(location) # takes schema.org/Event.location
 end
 
 
+# Icalendar escapes \n but writes a bare \r as is, which breaks the feed
+def ical_text(s)
+  s.is_a?(String) ? s.gsub(/\r\n?/, "\n") : s
+end
+
 def parse_datetime(s)
   return nil if s.nil?
   if s.length == 10
@@ -105,7 +110,7 @@ module Jekyll
       type = Array(event['@type']).first
       ics.color = COLOR_MAP[type]
       ics.append_custom_property('X-BLR-TYPE', type) if type.is_a? String
-      ics.description = event['description']
+      ics.description = ical_text(event['description'])
       # set geolocation if available in schema.org/Place
       if event['location'].is_a?(Hash) && event['location']['geo'].is_a?(Hash)
         geo = event['location']['geo'].values_at('latitude', 'longitude')
@@ -116,9 +121,9 @@ module Jekyll
         if event['location'].size > 1
           Jekyll.logger.warn "Multiple locations found for event #{event['name']}"
         end
-        ics.location = get_location_as_text(event['location'][0])
+        ics.location = ical_text(get_location_as_text(event['location'][0]))
       elsif event['location']
-        ics.location = get_location_as_text(event['location'])
+        ics.location = ical_text(get_location_as_text(event['location']))
       end
       
 
@@ -126,7 +131,7 @@ module Jekyll
       #   ics.organizer = Icalendar::Values::CalAddress.new(event['organizer']['url'], cn=event['organizer']['name'])
       # end
       ics.status = "CONFIRMED"
-      ics.summary = event['name']
+      ics.summary = ical_text(event['name'])
       ics.transp = "TRANSPARENT"
       ics.ip_class = "PUBLIC"
 
