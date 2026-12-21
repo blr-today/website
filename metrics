@@ -7,6 +7,7 @@ permalink: /metrics
 events_count{type="{{page.type}}", url="{{page.url}}", page="{{page.url|split:"/"|last | default:"curated"}}"} {{page.events.size}}
 {% endfor %}
 total_events_count {{site.data.metrics[0].total}}
+site_build_timestamp_seconds {{site.time | date: "%s"}}
 
 {%- assign platforms = "bluesky,fedi" | split: "," -%}
 {%- for name in platforms -%}
